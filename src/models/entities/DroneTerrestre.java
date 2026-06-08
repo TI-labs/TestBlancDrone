@@ -5,7 +5,9 @@ import models.references.TypeDrone;
 public class DroneTerrestre extends Drone {
 
     protected DroneTerrestre(String nom, TypeDrone type, int tempsAutonomieMax) {
+
         super(nom, type, tempsAutonomieMax);
+        setLimiteMiseEnService(5);
     }
 
     @Override

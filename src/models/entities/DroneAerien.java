@@ -6,8 +6,14 @@ public class DroneAerien extends Drone{
 
     private int altitudeMax;
 
+    @Override
+    public void setLimiteMiseEnService(int limiteMiseEnService) {
+        super.setLimiteMiseEnService(limiteMiseEnService);
+    }
+
     protected DroneAerien(String nom, TypeDrone type, int tempsAutonomieMax) {
         super(nom, type, tempsAutonomieMax);
+        setLimiteMiseEnService(2);
     }
 
     @Override

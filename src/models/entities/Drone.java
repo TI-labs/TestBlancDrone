@@ -12,6 +12,7 @@ public abstract class Drone extends AbstractEntity {
     private boolean batterieVide;
     private int tempsUtilisationTotal;
     private int tempsUtilisationActuel;
+    private int tempsAutonomieMax;
     private LocalDate dateMiseEnService;
     private int limiteMiseEnService;
 
@@ -19,8 +20,6 @@ public abstract class Drone extends AbstractEntity {
 
     public void rechargerBatterie(){
         setBatterieVide(false);
-
-
     }
 
     public String getNom() {
@@ -53,6 +52,9 @@ public abstract class Drone extends AbstractEntity {
 
     public void setTempsUtilisationTotal(int tempsUtilisationTotal) {
         this.tempsUtilisationTotal = tempsUtilisationTotal;
+        if(tempsUtilisationTotal > tempsAutonomieMax){
+            batterieVide = true;
+        }
     }
 
     public int getTempsUtilisationActuel() {
@@ -69,6 +71,8 @@ public abstract class Drone extends AbstractEntity {
 
     public void setDateMiseEnService(LocalDate dateMiseEnService) {
         this.dateMiseEnService = dateMiseEnService;
+
+
     }
 
     public int getLimiteMiseEnService() {
@@ -79,10 +83,18 @@ public abstract class Drone extends AbstractEntity {
         this.limiteMiseEnService = limiteMiseEnService;
     }
 
-    protected Drone(String nom, TypeDrone type, int tempsUtilisationTotal) {
+    public int getTempsAutonomieMax() {
+        return tempsAutonomieMax;
+    }
+
+    public void setTempsAutonomieMax(int tempsAutonomieMax) {
+        this.tempsAutonomieMax = tempsAutonomieMax;
+    }
+
+    protected Drone(String nom, TypeDrone type, int tempsAutonomieMax) {
         setNom(nom);
         setType(type);
-        setTempsUtilisationTotal(tempsUtilisationTotal);
+        setTempsAutonomieMax(tempsAutonomieMax);
     }
 
     @Override

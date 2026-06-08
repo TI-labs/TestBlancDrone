@@ -5,6 +5,7 @@ import models.entities.AbstractEntity;
 import models.entities.Drone;
 import models.entities.FactoryEntities;
 import models.entities.Pilote;
+import models.references.Grade;
 import models.references.TypeDrone;
 
 import java.util.ArrayList;
@@ -24,8 +25,20 @@ public class ModelImpl implements IModel{
 
         Drone drone1 = FactoryEntities.createDroneTerrestre("D1LOG", TypeDrone.LOGISTIQUE,50);
         Drone drone2 = FactoryEntities.createDroneAerien("DA1COM",TypeDrone.COMBAT,19,3000);
+        Drone drone3 = FactoryEntities.createDroneTerrestre("D2SOUTIEN", TypeDrone.SOUTIEN,50);
         saveDrone(drone1);
         saveDrone(drone2);
+        saveDrone(drone3);
+
+        Pilote pilote1 = FactoryEntities.createPilote("Albert", Grade.ADJUDANT,"21987PO");
+        Pilote pilote2 = FactoryEntities.createPilote("Guibert", Grade.MAJOR, "21478PP");
+
+        savePilote(pilote1);
+        savePilote(pilote2);
+
+        pilote1.addDrone(drone1);
+        pilote2.addDrone(drone2);
+        pilote1.addDrone(drone3);
 
     }
 

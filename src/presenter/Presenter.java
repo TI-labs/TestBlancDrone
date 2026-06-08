@@ -131,9 +131,10 @@ public class Presenter {
 
         List<Drone> listeDroneDuPilote = pilote.getSetDrone().stream().toList();
         Drone drone = view.choisirDansListe(listeDroneDuPilote,Drone::toString);
-        int tempsUtilisationTotal =  drone.getTempsUtilisationTotal();
+        int utilisationDrone = view.saisirEntier("Entrez le temps d'utilisation du drone : ");
 
-        view.afficherMessage("Temps de pilotage du drone : " + tempsUtilisationTotal);
+       drone.setTempsUtilisationTotal(drone.getTempsUtilisationTotal() + utilisationDrone); // maj du temps total
+       drone.setTempsUtilisationActuel(drone.getTempsUtilisationActuel() + utilisationDrone); // maj du temps d'utilisation actuel
 
     }
 
