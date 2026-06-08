@@ -13,6 +13,7 @@ public class Pilote extends AbstractEntity{
     private Grade grade;
     private String nid;
     private Set<Drone> hashSetDrone = new HashSet<>();
+    private int tempsDeVolTotal;
 
     public String getNom() {
         return nom;
@@ -71,5 +72,19 @@ public class Pilote extends AbstractEntity{
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), getNid());
+    }
+
+
+    @Override
+    public String toString() {
+        return "Pilote{" +
+                "nom : '" + nom + '\'' +
+                ", grade : " + grade +
+                ", tempsDeVolTotal : " + tempsDeVolTotal +
+                '}';
+    }
+
+    public String simplePresentation(){
+        return getGrade() +" "+ getNom();
     }
 }

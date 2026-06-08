@@ -6,8 +6,8 @@ public class DroneAerien extends Drone{
 
     private int altitudeMax;
 
-    protected DroneAerien(String nom, TypeDrone type, int tempsUtilisationTotal) {
-        super(nom, type, tempsUtilisationTotal);
+    protected DroneAerien(String nom, TypeDrone type, int tempsAutonomieMax) {
+        super(nom, type, tempsAutonomieMax);
     }
 
     @Override
@@ -21,5 +21,27 @@ public class DroneAerien extends Drone{
 
     public void setAltitudeMax(int altitudeMax) {
         this.altitudeMax = altitudeMax;
+    }
+
+    @Override
+    public String toString() {
+        return "DroneAerien{" +
+
+                "nom : '" + getNom() + '\'' +
+                ", type : " + getType() +
+                ", temps d'utilisation maximal : " + getTempsUtilisationTotal() +
+                ", altitudeMax : " + altitudeMax +
+                '}';
+    }
+
+    @Override
+    public String presentationDroneDePilote(){
+        return "[Drone Aerien] " +
+                "\n  nom : " + getNom() +
+                "\n  type : " + getType() +
+                "\n  Drone aerien" +
+                "\n  Temps de vol actuel : " + getTempsUtilisationActuel()+
+                "\n  Batterie pleine : " + isBatterieVide();
+
     }
 }

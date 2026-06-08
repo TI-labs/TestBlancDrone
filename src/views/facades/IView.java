@@ -20,4 +20,10 @@ public interface IView {
     <T> void afficherListe(List<T> maListe, Function<T, String> affichable) throws ViewException;
 
     String entrerNom();
+
+    int saisirEntier(String message);
+
+    boolean saisirBoolean(String message);
+
+    String saisirString(String message);
 }

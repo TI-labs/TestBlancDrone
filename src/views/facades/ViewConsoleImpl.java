@@ -104,4 +104,21 @@ public class ViewConsoleImpl implements IView{
     public String entrerNom() {
         return LectureConsole.lectureChaineCaracteres("Saisir un nom : ");
     }
+
+    @Override
+    public int saisirEntier(String message){
+        afficherMessage(message);
+        return LectureConsole.lectureChoixInt(0,10000);
+    }
+
+    @Override
+    public boolean saisirBoolean(String message){
+        afficherMessage(message);
+        return LectureConsole.lectureBoolean("O/N");
+    }
+
+    @Override
+    public String saisirString(String message){
+        return LectureConsole.lectureChaineCaracteres(message);
+    }
 }

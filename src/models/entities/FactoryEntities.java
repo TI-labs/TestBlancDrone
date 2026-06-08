@@ -7,8 +7,8 @@ public final class FactoryEntities {
 
     private FactoryEntities(){}
 
-    public static DroneAerien createDroneAerien(String nom, TypeDrone type, int tempsUtilisationTotal, int altitudeMax){
-        DroneAerien drone =  new DroneAerien(nom, type, tempsUtilisationTotal);
+    public static DroneAerien createDroneAerien(String nom, TypeDrone type, int tempsAutonomieMax, int altitudeMax){
+        DroneAerien drone =  new DroneAerien(nom, type, tempsAutonomieMax);
         drone.setAltitudeMax(altitudeMax);
         return drone;
     }

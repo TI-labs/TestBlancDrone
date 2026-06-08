@@ -18,6 +18,8 @@ public abstract class Drone extends AbstractEntity {
     public abstract int tempsRestantMiseEnService();
 
     public void rechargerBatterie(){
+        setBatterieVide(false);
+
 
     }
 
@@ -95,4 +97,14 @@ public abstract class Drone extends AbstractEntity {
     public int hashCode() {
         return Objects.hash(super.hashCode(), getNom(), getType());
     }
+
+    @Override
+    public String toString() {
+        return "Drone{" +
+                "nom='" + nom + '\'' +
+                ", type=" + type +
+                '}';
+    }
+
+    public abstract String presentationDroneDePilote();
 }
